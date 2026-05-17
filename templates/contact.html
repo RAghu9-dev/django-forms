@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block start %}
+<div>
+     <h1>this is contact page 📞📞</h1>
+    <a href="{% url 'home' %}" class="text-blue-600">Home</a>
+    <div class="m-4 border max-w-md mx-auto rounded shadow py-8 bg-gray-200">
+
+        <form method="POST" action="{% url 'contact' %}">
+            {% csrf_token %}
+<div>
+
+    <label class="block text-gray-700 font-medium mb-1">
+         name
+     </label>
+{{ form.name|add_class:"w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+</div>
+
+<div>
+      <label class="block text-gray-700 font-medium mb-1">
+         age
+     </label>
+</div>             
+{{ form.age|add_class:"w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" }}
+
+<div>
+      <label class="block text-gray-700 font-medium mb-1">
+         gender
+     </label>
+</div>
+{{ form.gender|add_class:"w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" }}</p>
+
+<div>
+      <label class="block text-gray-700 font-medium mb-1">
+         comment
+     </label>
+</div>
+                 {{ form.comment|add_class:"w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" }}</p>
+           <button type="submit" class="w-full bg-blue-600 text-white text-lg shadow rounded py-2 mt-3">submit</button>
+        </form>
+    </div>              
+</div>
+   
+{% endblock %}
